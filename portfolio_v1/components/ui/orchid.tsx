@@ -1,12 +1,13 @@
 import Image from "next/image";
 
 /*
- * Watercolor orchid ornaments from public/orchids (1024×1024 transparent PNGs).
- * 3.png is a lily, not an orchid, so it is left out.
+ * Watercolor flower ornaments from public/orchids (1024×1024 transparent PNGs).
+ * 3.png is actually a lily; it is used as the Education marker.
  */
 export const orchids = {
   purpleSpray: "/orchids/1.png",
   pinkBloom: "/orchids/2.png",
+  lily: "/orchids/3.png",
   softPinkBloom: "/orchids/4.png",
   orangeBloom: "/orchids/5.png",
   blueBloom: "/orchids/6.png",

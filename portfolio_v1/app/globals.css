@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Both themes have dark backgrounds (light = orchid magenta #c30458, dark = plum night),
+ * Both themes have dark backgrounds (light = orchid magenta #990445, dark = plum night),
  * so the `dark:` styles (light text, dark surfaces) apply in both. `magenta:` targets only
  * the light theme, for the few places that need a different tint on magenta.
  */
@@ -48,10 +48,10 @@
   --color-pollen: #f2c14e;
 }
 
-/* Light theme: orchid magenta background with white text */
+/* Light theme: deep orchid magenta background with white text */
 :root {
-  --surface: #c30458;
-  --surface-muted: #a50349;
+  --surface: #990445;
+  --surface-muted: #7d0338;
   --ink: #ffffff;
   --ink-muted: #fcd9e8;
   --secondary: #52611a; /* olive green, like the invitation reference */
@@ -62,13 +62,13 @@
   --zinc-100: #fff1f7;
   --zinc-200: #fde4ef;
   --zinc-300: #fde4ef; /* chip text */
-  --zinc-400: #fcd9e8; /* muted text (4.6:1 on #c30458) */
+  --zinc-400: #fcd9e8; /* muted text (6.6:1 on #990445) */
   --zinc-500: #f7b6d2;
   --zinc-600: #ee86b4;
   --zinc-700: #e0508f; /* outlines, input borders */
-  --zinc-800: #a50349; /* card borders, chip backgrounds */
+  --zinc-800: #b3155e; /* card borders, chip backgrounds (a step lighter than the page) */
   --zinc-900: #52611a; /* olive secondary: cards, panels, inputs */
-  --zinc-950: #6e0230; /* text on light buttons, scrolled navbar */
+  --zinc-950: #5e022a; /* text on light buttons, scrolled navbar */
 }
 
 /* Dark theme: plum night */
@@ -184,6 +184,21 @@ h2 {
   animation: orchid-sway 9s ease-in-out infinite;
 }
 
+/* Gentle floating for orchid accents */
+@keyframes orchid-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+.animate-orchid-float {
+  animation: orchid-float 6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -192,6 +207,7 @@ h2 {
   }
 
   .animate-orchid-sway,
+  .animate-orchid-float,
   .aurora-pulse {
     animation: none;
   }
