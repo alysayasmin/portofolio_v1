@@ -1,28 +1,102 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/*
+ * Both themes have dark backgrounds (light = orchid magenta #c30458, dark = plum night),
+ * so the `dark:` styles (light text, dark surfaces) apply in both. `magenta:` targets only
+ * the light theme, for the few places that need a different tint on magenta.
+ */
+@custom-variant dark (&:where(.dark, .dark *, .light, .light *));
+@custom-variant magenta (&:where(.light, .light *));
 
 @theme inline {
-  --font-sans: var(--font-outfit);
+  --font-sans: var(--font-philosopher), sans-serif;
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-philosopher), sans-serif;
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
+  --color-secondary: var(--secondary);
+
+  /* The components use zinc classes everywhere; each theme supplies its own zinc scale below. */
+  --color-zinc-50: var(--zinc-50);
+  --color-zinc-100: var(--zinc-100);
+  --color-zinc-200: var(--zinc-200);
+  --color-zinc-300: var(--zinc-300);
+  --color-zinc-400: var(--zinc-400);
+  --color-zinc-500: var(--zinc-500);
+  --color-zinc-600: var(--zinc-600);
+  --color-zinc-700: var(--zinc-700);
+  --color-zinc-800: var(--zinc-800);
+  --color-zinc-900: var(--zinc-900);
+  --color-zinc-950: var(--zinc-950);
 }
 
+@theme {
+  /* Orchid accents: petal pink → magenta lip → deep plum, plus leaf and pollen */
+  --color-orchid-50: #fdf2f9;
+  --color-orchid-100: #fbe4f3;
+  --color-orchid-200: #f6c6e6;
+  --color-orchid-300: #ee9bd2;
+  --color-orchid-400: #e16bbb;
+  --color-orchid-500: #cc439f;
+  --color-orchid-600: #ad2b82;
+  --color-orchid-700: #8c1f68;
+  --color-orchid-800: #6b1a51;
+  --color-orchid-900: #4a1439;
+  --color-leaf: #5f8a55;
+  --color-pollen: #f2c14e;
+}
+
+/* Light theme: orchid magenta background with white text */
 :root {
-  --surface: #ffffff;
-  --surface-muted: #f4f4f5;
-  --ink: #18181b;
-  --ink-muted: #52525b;
+  --surface: #c30458;
+  --surface-muted: #a50349;
+  --ink: #ffffff;
+  --ink-muted: #fcd9e8;
+  --secondary: #52611a; /* olive green, like the invitation reference */
+  --aurora-color1: rgba(255, 255, 255, 0.12);
+  --aurora-color2: rgba(255, 182, 222, 0.16);
+
+  --zinc-50: #ffffff; /* strong text, light buttons */
+  --zinc-100: #fff1f7;
+  --zinc-200: #fde4ef;
+  --zinc-300: #fde4ef; /* chip text */
+  --zinc-400: #fcd9e8; /* muted text (4.6:1 on #c30458) */
+  --zinc-500: #f7b6d2;
+  --zinc-600: #ee86b4;
+  --zinc-700: #e0508f; /* outlines, input borders */
+  --zinc-800: #a50349; /* card borders, chip backgrounds */
+  --zinc-900: #52611a; /* olive secondary: cards, panels, inputs */
+  --zinc-950: #6e0230; /* text on light buttons, scrolled navbar */
 }
 
+/* Dark theme: plum night */
 .dark {
-  --surface: #09090b;
-  --surface-muted: #18181b;
-  --ink: #fafafa;
-  --ink-muted: #a1a1aa;
+  --surface: #1c111d;
+  --surface-muted: #2a1b2b;
+  --ink: #fcf7fb;
+  --ink-muted: #c9a9c4;
+  --secondary: #2a1b2b;
+  --aurora-color1: rgba(204, 67, 159, 0.22);
+  --aurora-color2: rgba(124, 77, 190, 0.2);
+
+  --zinc-50: #fcf7fb;
+  --zinc-100: #f7ecf4;
+  --zinc-200: #ecdbe8;
+  --zinc-300: #dcc2d7;
+  --zinc-400: #b996b2;
+  --zinc-500: #93708d;
+  --zinc-600: #74546f;
+  --zinc-700: #5a3f57;
+  --zinc-800: #3d2a3c;
+  --zinc-900: #2a1b2b;
+  --zinc-950: #1c111d;
+}
+
+html {
+  /* Native controls (select menus, scrollbars) render dark so white text stays readable */
+  color-scheme: dark;
 }
 
 * {
@@ -39,9 +113,75 @@ body {
   color: var(--ink);
 }
 
+/* The whole site uses Philosopher (via --font-sans on <body>); headings share it */
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Philosopher helper classes (Google Fonts style). The font is self-hosted by next/font,
+   so these point at its CSS variable instead of the literal "Philosopher" family name. */
+.philosopher-regular {
+  font-family: var(--font-philosopher), sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.philosopher-bold {
+  font-family: var(--font-philosopher), sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.philosopher-regular-italic {
+  font-family: var(--font-philosopher), sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.philosopher-bold-italic {
+  font-family: var(--font-philosopher), sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
 ::selection {
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--color-orchid-400);
+  color: #fff;
+}
+
+/* Named aurora-pulse (not "pulse") so it doesn't override Tailwind's animate-pulse */
+@keyframes aurora-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.aurora-pulse {
+  animation-name: aurora-pulse;
+  animation-iteration-count: infinite;
+}
+
+/* Gentle sway for the orchid sprays */
+@keyframes orchid-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.animate-orchid-sway {
+  animation: orchid-sway 9s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -49,5 +189,10 @@ body {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+
+  .animate-orchid-sway,
+  .aurora-pulse {
+    animation: none;
   }
 }

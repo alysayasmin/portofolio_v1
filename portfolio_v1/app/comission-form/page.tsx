@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Commission Form" };
-
-export default function CommissionFormPage() {
-  return (
-    <section className="flex min-h-[40vh] w-full items-center justify-center">
-      <h1 className="text-2xl font-medium tracking-tight sm:text-3xl">On Project</h1>
-    </section>
-  );
+// URL lama (salah ketik) dialihkan ke /commission-form supaya link lama tetap jalan.
+// Folder app/comission-form ini boleh dihapus kalau sudah tidak ada yang memakai URL lama.
+export default function LegacyCommissionFormPage() {
+  permanentRedirect("/commission-form");
 }

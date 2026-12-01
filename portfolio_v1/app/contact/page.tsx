@@ -53,7 +53,7 @@ export default function ContactPage() {
       <section className="mx-auto flex max-w-xl flex-col items-center text-center">
         <p className="text-2xl font-semibold tracking-tight sm:text-3xl">Want to build your personal website?</p>
         <p className="mt-3 text-zinc-600 dark:text-zinc-400">Share a few details through the commission form and we can start the conversation.</p>
-        <Link href="/comission-form" className="mt-7 inline-flex items-center gap-2 rounded-full border border-zinc-950 px-6 py-3 text-sm font-semibold transition-colors hover:bg-zinc-950 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:border-zinc-50 dark:hover:bg-zinc-50 dark:hover:text-zinc-950 dark:focus-visible:outline-zinc-50">
+        <Link href="/commission-form" className="mt-7 inline-flex items-center gap-2 rounded-full border border-zinc-950 px-6 py-3 text-sm font-semibold transition-colors hover:bg-zinc-950 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:border-zinc-50 dark:hover:bg-zinc-50 dark:hover:text-zinc-950 dark:focus-visible:outline-zinc-50">
           Commission Form
           <ArrowUpRight className="size-4" aria-hidden />
         </Link>
