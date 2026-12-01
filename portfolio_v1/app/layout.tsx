@@ -23,9 +23,34 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteTitle = "Fitria Alysa Yasmin — Full Stack Developer & QA";
+const siteDescription =
+  "Portfolio of Fitria Alysa Yasmin, a junior Full Stack Developer and QA based in Jakarta, building tested web apps with React, Next.js, Node.js, and PostgreSQL.";
+// Social share card (1200x630) shown when a link to the site is shared
+const ogImage = {
+  url: "/OGImage.png",
+  width: 1200,
+  height: 630,
+  alt: "Hello, my name is Alysa Yasmin",
+};
+
 export const metadata: Metadata = {
-  title: { default: "Fitria Alysa Yasmin — Full Stack Developer & QA", template: "%s | Alysa Yasmin" },
-  description: "Portfolio of Fitria Alysa Yasmin, a junior Full Stack Developer and QA based in Jakarta, building tested web apps with React, Next.js, Node.js, and PostgreSQL.",
+  metadataBase: new URL("https://alysayasmin.vercel.app"),
+  title: { default: siteTitle, template: "%s | Alysa Yasmin" },
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName: "Alysa Yasmin",
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImage],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
