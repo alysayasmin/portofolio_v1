@@ -29,5 +29,6 @@ export type Project = {
   contributions?: string;
   techStack?: ProjectTechGroup[];
   repository?: string;
+  liveDemo?: string;
   gallery?: ProjectImage[];
 };

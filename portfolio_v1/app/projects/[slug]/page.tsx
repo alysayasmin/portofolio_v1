@@ -26,7 +26,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
 
   const muted = "text-zinc-600 dark:text-zinc-400";
   const sectionTitle = "text-2xl font-semibold tracking-tight";
-  const chip = "rounded-full bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300";
+  const chip = "rounded-full bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300";
 
   return (
     <article className="mx-auto w-full max-w-4xl pb-8 sm:pb-14">
@@ -38,10 +38,19 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
       <div className="relative mt-8 aspect-video overflow-hidden rounded-[2rem] bg-zinc-200 dark:bg-zinc-800"><Image src={project.image} alt={`${project.title} home page`} fill priority sizes="(min-width: 1024px) 56rem, 100vw" className="object-cover" /></div>
       <div className="mt-8 flex flex-wrap items-center gap-2">
         {project.technologies.map((technology) => <span key={technology} className={chip}>{technology}</span>)}
-        {project.repository && (
-          <a href={project.repository} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200">
-            View repository <ArrowUpRight className="size-4" aria-hidden />
-          </a>
+        {(project.liveDemo || project.repository) && (
+          <div className="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto">
+            {project.liveDemo && (
+              <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200">
+                Live demo <ArrowUpRight className="size-4" aria-hidden />
+              </a>
+            )}
+            {project.repository && (
+              <a href={project.repository} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
+                View repository <ArrowUpRight className="size-4" aria-hidden />
+              </a>
+            )}
+          </div>
         )}
       </div>
 
@@ -75,10 +84,10 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
       {project.techStack && (
         <section className="mt-14">
           <h2 className={sectionTitle}>Technology Stack</h2>
-          <dl className="mt-4 divide-y divide-zinc-200 dark:divide-zinc-800">
+          <dl className="mt-4 divide-y divide-white/20">
             {project.techStack.map(({ label, items }) => (
               <div key={label} className="grid gap-3 py-4 sm:grid-cols-[12rem_1fr] sm:items-center">
-                <dt className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{label}</dt>
+                <dt className="text-sm font-medium text-zinc-600 dark:text-zinc-400">{label}</dt>
                 <dd className="flex flex-wrap gap-2">{items.map((item) => <span key={item} className={chip}>{item}</span>)}</dd>
               </div>
             ))}
