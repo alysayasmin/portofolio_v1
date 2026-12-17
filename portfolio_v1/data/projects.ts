@@ -240,12 +240,67 @@ const cosmicLetter: Project = {
   ],
 };
 
+const teaDir = "/Project/TeA";
+
+const tea: Project = {
+  id: "tea",
+  slug: "tea",
+  title: "TeA",
+  subtitle: "AI-Powered Teacher Assistant",
+  description:
+    "A learning platform for teachers and students with AI-generated learning materials, quizzes, class enrollment, and Tanya TeA, an AI assistant that answers questions based on class materials.",
+  category: "Full Stack",
+  technologies: ["React.js", "Express.js", "MongoDB", "Groq AI", "Redux Toolkit"],
+  image: `${teaDir}/Student Dashboard.webp`,
+  overview: [
+    "TeA (Teacher Assistant) is a client-server education platform for teachers and students that I built between November and December 2026. It brings course management, learning materials, quizzes, and AI assistance together in one web app, with separate experiences for admins, teachers, and students.",
+    "Teachers can generate a learning-material draft with Groq AI by entering a topic, grade, duration, difficulty, and extra instructions, then review and edit it before saving. Students join classes with a course code, read materials with a built-in text-to-speech reader, take quizzes that are scored on the server, and ask Tanya TeA, an AI assistant whose answers are restricted to the material they are studying.",
+    "The Express REST API owns authentication, authorization, validation, and every third-party credential. It is documented with Swagger and covered by an integration test suite of 137 passing tests with over 96% statement coverage.",
+  ],
+  features: [
+    "Role-based dashboards for admins, teachers, and students",
+    "AI-generated learning materials with teacher review before saving",
+    "Manual and AI-assisted quiz creation with server-side scoring",
+    "Tanya TeA: AI Q&A restricted to class material, with chat history",
+    "Text-to-speech reader with adjustable reading speed",
+    "Course management and enrollment by course code",
+    "Admin management of teacher accounts",
+    "Email/password login and Google Sign-In",
+    "Image and file uploads with Cloudinary",
+    "Basic course analytics",
+    "Swagger / OpenAPI documentation",
+  ],
+  contributions:
+    "I developed TeA end to end, from the React and Redux Toolkit client to the Express REST API. I built the role-based authentication with JWT and Google Sign-In verified on the server, the Groq-powered material, quiz, and Q&A features, Cloudinary uploads, and the MongoDB data models. I also wrote the Jest and Supertest integration suite, documented the API with Swagger, and deployed the app.",
+  techStack: [
+    { label: "Frontend", items: ["React.js", "Vite", "Redux Toolkit", "React Router", "Tailwind CSS", "Axios"] },
+    { label: "Backend", items: ["Node.js", "Express.js", "RESTful API"] },
+    { label: "Database & ODM", items: ["MongoDB", "Mongoose"] },
+    { label: "Authentication & Security", items: ["JWT", "bcryptjs", "Google Sign-In", "Helmet", "Rate Limiting", "Role-Based Access Control"] },
+    { label: "AI Integration", items: ["Groq API"] },
+    { label: "Media Management", items: ["Cloudinary", "Multer"] },
+    { label: "Browser APIs", items: ["Web Speech API (Text-to-Speech)"] },
+    { label: "Testing", items: ["Jest", "Supertest", "MongoDB Memory Server"] },
+    { label: "Documentation", items: ["Swagger / OpenAPI"] },
+    { label: "Deployment", items: ["Vercel"] },
+  ],
+  repository: "https://github.com/alysayasmin/TeA-TeacherAssistant",
+  liveDemo: "https://tea-teacher-assistant.vercel.app/",
+  gallery: [
+    { src: `${teaDir}/Login Page.webp`, alt: "TeA login page with pixel-art illustrations", width: 2000, height: 1090 },
+    { src: `${teaDir}/Tanya TeA Chat.webp`, alt: "Tanya TeA chat answering a student's question about Procreate material", width: 1555, height: 2000 },
+    { src: `${teaDir}/Materi Pembelajaran.webp`, alt: "Learning material page with a text-to-speech reader", width: 1444, height: 2000 },
+    { src: `${teaDir}/Admin Kelola Guru.webp`, alt: "Admin page for managing teacher accounts", width: 2000, height: 1090 },
+  ],
+};
+
 export const projects: Project[] = [
   dolan,
   beryBox,
   misitama,
   potoPoto,
   cosmicLetter,
+  tea,
 ];
 
 export function getProjectBySlug(slug: string) {
